@@ -1,0 +1,53 @@
+body {
+    margin: 0;
+    height: 100vh;
+    position: relative;
+}
+
+/* TABLERO */
+#tablero {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+/* CARTAS */
+.carta {
+    width: 180px;
+    height: 180px;
+    position: absolute;
+    transform-style: preserve-3d;
+    transition: transform 0.5s;
+    cursor: pointer;
+}
+
+.carta.volteada {
+    transform: rotateY(180deg);
+}
+
+/* CARAS */
+.frente, .atras {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border: 2px solid #333;
+    border-radius: 10px;
+}
+
+.frente {
+    background-image: url("imagenes/reverso.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.atras {
+    transform: rotateY(180deg);
+}
+
+.atras img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
